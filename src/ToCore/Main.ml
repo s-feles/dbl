@@ -76,9 +76,9 @@ let rec tr_expr env (e : S.expr) =
       Type.tr_ttype env tp,
       Type.tr_ceffect env eff)
 
-  | EShift(lbl_e, x, body, tp) ->
+  | EShift(lbl_e, mode, x, body, tp) ->
     let^ lbl_v = tr_expr_v env lbl_e in
-    T.EShift(lbl_v, [], [], x, tr_expr env body, Type.tr_ttype env tp)
+    T.EShift(lbl_v, mode, [], [], x, tr_expr env body, Type.tr_ttype env tp)
 
   | EReset(lbl_e, body, ret_var, ret_body) ->
     let^ lbl_v = tr_expr_v env lbl_e in

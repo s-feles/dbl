@@ -323,7 +323,7 @@ type expr =
     (** Shallow pattern matching. The first parameter is the proof that the
       type of the matched value is an ADT *)
 
-  | EShift of value * TVar.ex list * var list * var * expr * ttype
+  | EShift of value * EffectMode.extended * TVar.ex list * var list * var * expr * ttype
     (** Shift-0 operator parametrized by runtime tag, binders of existential
       types and values stored at the delimiter, binder for continuation
       variable, body, and the type of the whole expression. *)

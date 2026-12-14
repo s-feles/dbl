@@ -43,7 +43,7 @@ let rec tr_expr (e : S.expr) =
     T.ECtor(n, List.map tr_value args)
   | EMatch(_, v, cls, _, _) ->
     T.EMatch(tr_value v, List.map tr_clause cls)
-  | EShift(v, _, xs, x, e, _) ->
+  | EShift(v, _, _, xs, x, e, _) ->
     T.EShift(tr_value v, xs, x, tr_expr e)
   | EReset(v, _, vs, body, x, ret) ->
     T.EReset(tr_value v, List.map tr_value vs, tr_expr body, x, tr_expr ret)

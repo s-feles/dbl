@@ -548,7 +548,7 @@ and infer_type : type ed.
       return_effect env ~node:e eff_req
         (Impure (T.Effct.proj mode.mode eff)) in
     let eff_resp = eff_resp_join eff_resp1 [ eff_resp2 ] in
-    let res = T.EShift(lbl, x, body, res_tp) in
+    let res = T.EShift(lbl, mode, x, body, res_tp) in
     (res, res_tp, eff_resp)
 
   | EExtern(name, tp) ->

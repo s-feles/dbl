@@ -46,7 +46,7 @@ type expr =
   | EData     of data_def list * expr
   | ECtor     of expr * int * Type.ex list * value list
   | EMatch    of expr * value * match_clause list * ttype * effct
-  | EShift    of value * TVar.ex list * var list * var * expr * ttype
+  | EShift    of value * EffectMode.extended * TVar.ex list * var list * var * expr * ttype
   | EReset    of value * Type.ex list * value list * expr * var * expr
   | ERepl     of (unit -> expr) * ttype * effct
   | EReplExpr of expr * string * expr

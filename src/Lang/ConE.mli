@@ -187,7 +187,7 @@ type expr =
     (** Pattern matching. The first parameter is the proof that the type of
       the matched value is an ADT *)
 
-  | EShift of expr * var * expr * typ
+  | EShift of expr * EffectMode.extended * var * expr * typ
     (** Shift-0 operator parametrized by runtime tag, binder for continuation
       variable, body, and the type of the whole expression. *)
 

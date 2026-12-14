@@ -59,7 +59,7 @@ let rec tr_expr (e : S.expr) =
     let^ v = tr_expr_v e in
     T.EMatch(v, List.map tr_clause cls)
 
-  | EShift(lbl_e, x, body, _) ->
+  | EShift(lbl_e, _, x, body, _) ->
     let^ lbl_v = tr_expr_v lbl_e in
     T.EShift(lbl_v, [], x, tr_expr body)
 

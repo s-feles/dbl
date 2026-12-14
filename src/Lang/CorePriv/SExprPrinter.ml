@@ -158,7 +158,7 @@ let rec tr_expr (e : Syntax.expr) =
     List [ Sym "match"; tr_expr proof; tr_value v;
       List (Sym "clauses" :: List.map tr_clause cls);
       tr_type tp; tr_type eff ]
-  | EShift(v, tvs, xs, k, body, tp) ->
+  | EShift(v, mode, tvs, xs, k, body, tp) -> (* TODO: Print effect mode *)
     List
       [ Sym "shift";
         tr_value v;

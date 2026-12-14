@@ -127,7 +127,7 @@ let rec tr_expr (e : expr) =
     List [ Sym "match"; tr_expr proof; tr_expr e;
       List (Sym "clauses" :: List.map tr_clause cls);
       tr_type tp; CEffect.to_sexpr eff ]
-  | EShift(lbl, k, body, tp) ->
+  | EShift(lbl, _, k, body, tp) -> (* TODO: Printing affine effect *)
     List
       [ Sym "shift";
         tr_expr lbl;

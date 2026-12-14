@@ -189,8 +189,8 @@ let rec update_rec_body ~rec_ctx (e : T.expr) : T.expr =
       List.map (update_clause_rec_body ~rec_ctx) cls,
       tp, eff)
 
-  | EShift(lbl, k, body, tp) ->
-    EShift(update_rec_body ~rec_ctx lbl, k, update_rec_body ~rec_ctx body, tp)
+  | EShift(lbl, mode, k, body, tp) ->
+    EShift(update_rec_body ~rec_ctx lbl, mode, k, update_rec_body ~rec_ctx body, tp)
 
   | EReset(lbl, body, x, ret) ->
     EReset(

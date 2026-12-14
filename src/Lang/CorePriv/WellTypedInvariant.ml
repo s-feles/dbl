@@ -472,7 +472,7 @@ let rec infer_type_eff env e =
       failwith "Internal type error"
     end
 
-  | EShift(v, tvs, xs, k, body, tp) ->
+  | EShift(v, _, tvs, xs, k, body, tp) ->
     begin match infer_vtype env v with
     | TLabel lbl ->
       let tp = tr_type env tp in
